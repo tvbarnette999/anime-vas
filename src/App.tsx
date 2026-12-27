@@ -4,63 +4,6 @@ import {jikanEdge, type UserAnimeListEntry} from "./jikan-edge.ts";
 import {useInfiniteQuery} from "@tanstack/react-query";
 
 
-// Initialize the client
-// const jikan = new JikanClient({baseUrl: 'https://jikan.lucashdo.com/v1'});
-
-const getList = async () => {
-    try {
-        // TODO paginate!
-        const r = await jikanEdge.getUserAnimeList("tvb999", { limit: 300 });
-        // console.log(import.meta.env.VITE_MAL_ID)
-        // const r = await fetch(import.meta.env.VITE_MAL_URL + '/v2/users/tvb999/animelist?limit=1000&fields=id,title,main_picture,alternative_titles,start_date,end_date,mean,rank,popularity,num_list_users,num_scoring_users,nsfw,created_at,updated_at,media_type,status,my_list_status,list_status,num_episodes,start_season,broadcast,source,rating,pictures,background,related_manga,statistics', { //https://cors-anywhere.com/api.myanimelist.net:443/v2/users/tvb999/animelist?limit=1000&fields=id,title,main_picture,alternative_titles,start_date,end_date,mean,rank,popularity,num_list_users,num_scoring_users,nsfw,created_at,updated_at,media_type,status,my_list_status,list_status,num_episodes,start_season,broadcast,source,rating,pictures,background,related_manga,statistics', {
-        //     headers: {
-        //         'X-MAL-CLIENT-ID': import.meta.env.VITE_MAL_ID
-        //     }
-        // });
-        // if (r.ok) {
-        //     const list : AnimeListNode[] = (await r.json()).data;
-        //     return list.filter(x => x.list_status.status !== "plan_to_watch")
-        // }
-        // throw new Error("Fetch error: " + r.status);
-        console.log(r);
-        // console.log(r.meta)
-        // TODO handle meta & etag for the userlist - per page. map full url to etag
-        //      maybe that needs to be in the request function in jikan-edge.ts?
-        return r.data.filter(x => x.status !== "plan_to_watch");
-    } catch (error) {
-        console.error("Error fetching user list:", error);
-    }
-}
-
-// Fetch anime information
-// const getAnime = async () => {
-//     try {
-//         const response = await jikan.anime.getById(5114); // Fullmetal Alchemist: Brotherhood
-//         console.log(response.data);
-//     } catch (error) {
-//         console.error('Error fetching anime:', error);
-//     }
-// };
-
-// interface AnimeListNode {
-//     list_status: {
-//         score: number,
-//         is_rewatching: boolean,
-//         num_episodes_watched: number,
-//         status: string,
-//         updated_at: string
-//     },
-//     node: {
-//         id: number,
-//         alternative_titles: Record<string, string>,
-//         main_picture: {
-//             medium: string,
-//             large: string
-//         },
-//         title: string
-//     }
-// }
-
 function App() {
 
     /**
@@ -71,6 +14,8 @@ function App() {
      *      Maybe use insertion order then? Stored in local storage.
      */
 
+        // TODO handle meta & etag for the userlist - per page. map full url to etag
+        //      maybe that needs to be in the request function in jikan-edge.ts?
     const userListQuery = useInfiniteQuery({
         queryKey: ['userAnimeList'],
         queryFn: async ({pageParam = 1}) => {
