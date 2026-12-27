@@ -22,6 +22,7 @@ export interface JikanMeta {
 export interface JikanResponse<T> {
     data: T;
     meta: JikanMeta;
+    etag: string
 }
 
 export interface JikanErrorResponse {
@@ -147,6 +148,7 @@ async function request<T>(path: string, params?: Record<string, string | number 
 
     const res = await fetch(url.toString());
     const json = await res.json();
+    json.etag = res.headers.get("ETag");
 
     if (!res.ok) {
         const err = json as JikanErrorResponse;
