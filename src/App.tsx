@@ -68,6 +68,10 @@ function App() {
      * TODO: updatedAt in userlist should indicate priority during background-thread updates of character data
      */
 
+    /**
+     * Top level: sort by alpha, rating, or # of overlaps
+     */
+
     return (
     <>
         <h1>Anime List</h1>
